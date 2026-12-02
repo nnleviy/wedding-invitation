@@ -202,8 +202,8 @@ const settings = {
   // Metadata for SEO (Заголовок сайта)
   metadata: {
     title: "Егор и Дарья | 22 февраля 2027",
-    description: "Приглашаем вас на нашу свадьбу!",
-    keywords: "свадьба, егор, дарья, 2027",
+    description: "Приглашаем вас на нашу церемонию!",
+    keywords: "церемония, егор, дарья, 2027",
     ogImage: "/og-image.jpg"
   }
 };

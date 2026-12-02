@@ -1,15 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // ... ваши другие настройки ...
-  images: {
-    remotePatterns: [
+  async headers() {
+    return [
       {
-        protocol: 'https',
-        hostname: 'avatars.mds.yandex.net',
-        port: '',
-        pathname: '/**',
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=59',
+          },
+        ],
       },
-    ],
+    ];
   },
 };
 

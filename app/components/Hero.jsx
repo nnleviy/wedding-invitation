@@ -400,7 +400,7 @@ export default function Hero() {
             className="mt-8 md:mt-12 space-y-2"
           >
             <p className="text-sm tracking-[3px] uppercase text-[#87a878] font-light">
-              Приглашают на свадьбу
+              Приглашают на церемонию
             </p>
             {settings.venue?.name && (
               <div className="flex items-center justify-center gap-3">
