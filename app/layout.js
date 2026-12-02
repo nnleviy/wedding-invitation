@@ -39,12 +39,12 @@ export const metadata = {
   description: 'Приглашаем вас разделить с нами самый важный день в нашей жизни. Наша церемония состоится 22 февраля 2027 года.',
   openGraph: {
     title: 'Церемония Дарьи и Егора',
-    description: 'Приглашаем вас на нашу свадьбу! Ждем вас 22 февраля 2027 года.',
-    url: 'https://egoranddaria.layerо.app', // Укажите вашу ссылку с Layero
+    description: 'Приглашаем вас на нашу церемонию! Ждем вас 22 февраля 2027 года.',
+    url: 'https://egoranddaria.layero.app', // Исправлена буква о (латиница)
     siteName: 'Церемония Дарьи и Егора',
     images: [
       {
-        url: '/og-image.jpg', // Название картинки, которую вы положили в папку public
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'Приглашение на церемонию',
@@ -55,19 +55,10 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Свадьба Дарьи и Егора',
+    title: 'Церемония Дарьи и Егора',
     description: 'Приглашаем вас на нашу церемонию!',
     images: ['/og-image.jpg'],
   },
-};  
-
-  // Twitter Card metadata
-twitter: {
-  card: 'summary_large_image',
-  title: 'Свадьба Дарыи и Егора',
-  description: 'Приглашаем вас на нашу церемонию!',
-  images: ['/og-image.jpg'],
-},
   
   // Additional metadata
   metadataBase: metadataBaseUrl,
@@ -92,7 +83,7 @@ twitter: {
   
   // Verification (add your verification codes if needed)
   verification: {
-    google: '', // Add Google Search Console verification
+    google: '',
     yandex: '',
     yahoo: '',
   },
@@ -125,13 +116,13 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${dancing.variable}`}>
+    <html lang="ru" className={`${inter.variable} ${playfair.variable} ${dancing.variable}`}>
       <head>
-        <title>{`${settings.couple.bride.name} & ${settings.couple.groom.name} | Wedding - ${settings.wedding.displayDate}`}</title>
+        <title>{`${settings.couple.bride.name} & ${settings.couple.groom.name} | Церемония - ${settings.wedding.displayDate}`}</title>
         
         {/* Open Graph meta tags for better WhatsApp/social media support */}
-        <meta property="og:title" content={`${settings.couple.bride.name} & ${settings.couple.groom.name} are Getting Married!`} />
-        <meta property="og:description" content={`Save the date! Join us for our wedding celebration on ${settings.wedding.displayDate}`} />
+        <meta property="og:title" content={`${settings.couple.bride.name} & ${settings.couple.groom.name} — Церемония`} />
+        <meta property="og:description" content={`Приглашаем вас на нашу церемонию ${settings.wedding.displayDate}`} />
         <meta property="og:image" content="/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -141,8 +132,8 @@ export default function RootLayout({ children }) {
         
         {/* Twitter Card meta tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${settings.couple.bride.name} & ${settings.couple.groom.name} - ${settings.wedding.displayDate}`} />
-        <meta name="twitter:description" content={`Join us for our wedding celebration at ${settings.venue.name}`} />
+        <meta name="twitter:title" content={`${settings.couple.bride.name} & ${settings.couple.groom.name} — ${settings.wedding.displayDate}`} />
+        <meta name="twitter:description" content={`Приглашаем вас на нашу церемонию в ${settings.venue.name}`} />
         <meta name="twitter:image" content="/og-image.jpg" />
         
         {/* Additional structured data for rich snippets */}
@@ -152,8 +143,8 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Event',
-              name: `${settings.couple.bride.name} & ${settings.couple.groom.name} Wedding`,
-              description: `Wedding celebration of ${settings.couple.bride.name} and ${settings.couple.groom.name}`,
+              name: `Церемония ${settings.couple.bride.name} & ${settings.couple.groom.name}`,
+              description: `Церемония ${settings.couple.bride.name} и ${settings.couple.groom.name}`,
               startDate: `${settings.wedding.date}T${settings.wedding.ceremony.time}:00`,
               endDate: `${settings.wedding.date}T17:10:00`,
               eventStatus: 'https://schema.org/EventScheduled',
