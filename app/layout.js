@@ -35,33 +35,32 @@ try {
 }
 
 export const metadata = {
-  // Basic metadata
-  title: `${settings.couple.bride.name} & ${settings.couple.groom.name} | Wedding - ${settings.wedding.displayDate}`,
-  description: `Join ${settings.couple.bride.name} and ${settings.couple.groom.name} for their wedding celebration at ${settings.venue.name}, ${settings.venue.address.city}. ${settings.wedding.displayDate} at ${settings.wedding.ceremony.displayTime}. RSVP by ${settings.rsvp.displayDeadline}.`,
-  keywords: `wedding, ${settings.couple.bride.name.toLowerCase()}, ${settings.couple.groom.name.toLowerCase()}, ${settings.wedding.displayDate}, ${settings.venue.name}, ${settings.venue.address.city}, wedding invitation, RSVP`,
-  authors: [{ name: `${settings.couple.bride.name} & ${settings.couple.groom.name}` }],
-  creator: `${settings.couple.bride.name} & ${settings.couple.groom.name}`,
-  publisher: `${settings.couple.bride.name} & ${settings.couple.groom.name}`,
-  
-  // Open Graph metadata for social media sharing
+  title: 'Свадьба Дарьи и Егора | 22 февраля 2027',
+  description: 'Приглашаем вас разделить с нами самый важный день в нашей жизни. Наша церемония состоится 22 февраля 2027 года.',
   openGraph: {
-    title: `${settings.couple.bride.name} & ${settings.couple.groom.name} are Getting Married!`,
-    description: `Save the date! Join us for our wedding celebration on ${settings.wedding.displayDate} at ${settings.venue.name}, ${settings.venue.address.city}. ${settings.social.instagram.hashtag}`,
-    url: siteUrl,
-    siteName: `${settings.couple.bride.name} & ${settings.couple.groom.name} Wedding`,
+    title: 'Свадьба Дарьи и Егора',
+    description: 'Приглашаем вас на нашу свадьбу! Ждем вас 22 февраля 2027 года.',
+    url: 'https://egoranddaria.layerо.app', // Укажите вашу ссылку с Layero
+    siteName: 'Свадьба Дарьи и Егора',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/og-image.jpg', // Название картинки, которую вы положили в папку public
         width: 1200,
         height: 630,
-        alt: `${settings.couple.bride.name} & ${settings.couple.groom.name} Wedding Invitation`,
-        type: 'image/jpeg',
-      }
+        alt: 'Приглашение на свадьбу',
+      },
     ],
-    locale: 'en_US',
+    locale: 'ru_RU',
     type: 'website',
   },
-  
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Свадьба Дарьи и Егора',
+    description: 'Приглашаем вас на нашу свадьбу!',
+    images: ['/og-image.jpg'],
+  },
+};  
+
   // Twitter Card metadata
   twitter: {
     card: 'summary_large_image',
