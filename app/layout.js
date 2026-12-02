@@ -35,19 +35,19 @@ try {
 }
 
 export const metadata = {
-  title: 'Свадьба Дарьи и Егора | 22 февраля 2027',
+  title: 'Церемония Дарьи и Егора | 22 февраля 2027',
   description: 'Приглашаем вас разделить с нами самый важный день в нашей жизни. Наша церемония состоится 22 февраля 2027 года.',
   openGraph: {
-    title: 'Свадьба Дарьи и Егора',
+    title: 'Церемония Дарьи и Егора',
     description: 'Приглашаем вас на нашу свадьбу! Ждем вас 22 февраля 2027 года.',
     url: 'https://egoranddaria.layerо.app', // Укажите вашу ссылку с Layero
-    siteName: 'Свадьба Дарьи и Егора',
+    siteName: 'Церемония Дарьи и Егора',
     images: [
       {
         url: '/og-image.jpg', // Название картинки, которую вы положили в папку public
         width: 1200,
         height: 630,
-        alt: 'Приглашение на свадьбу',
+        alt: 'Приглашение на церемонию',
       },
     ],
     locale: 'ru_RU',
@@ -56,19 +56,18 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Свадьба Дарьи и Егора',
-    description: 'Приглашаем вас на нашу свадьбу!',
+    description: 'Приглашаем вас на нашу церемонию!',
     images: ['/og-image.jpg'],
   },
 };  
 
   // Twitter Card metadata
-  twitter: {
-    card: 'summary_large_image',
-    title: `${settings.couple.bride.name} & ${settings.couple.groom.name} - ${settings.wedding.displayDate}`,
-    description: `Join us for our wedding celebration at ${settings.venue.name}. RSVP at our website!`,
-    images: ['/og-image.jpg'],
-    creator: settings.social.instagram.wedding || settings.social.instagram.bride,
-  },
+twitter: {
+  card: 'summary_large_image',
+  title: 'Свадьба Дарыи и Егора',
+  description: 'Приглашаем вас на нашу церемонию!',
+  images: ['/og-image.jpg'],
+},
   
   // Additional metadata
   metadataBase: metadataBaseUrl,
