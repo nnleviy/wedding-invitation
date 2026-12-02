@@ -54,37 +54,26 @@ const settings = {
       time: "15:10",
       displayTime: "15:10",
       duration: "" // Убрали, так как не критично
-    },
-    reception: {
-      time: "16:00",
-      displayTime: "16:00",
-      endTime: "19:00", // <--- УКАЖИТЕ ВРЕМЯ ОКОНЧАНИЯ БАНКЕТА
-      displayEndTime: "19:00"
     }
   },
 
-  // Venue Information (ЗАГС и Ресторан)
+  // Venue Information
   venue: {
-    name: "Наша церемония",
-    ceremonyLocation: "Церемония: Дворец бракосочетания №1",
-    receptionLocation: "Банкет: Ava Bistro", // <--- Впишите название ресторана (если оно другое, поменяйте)
+    name: "Наша церемония", // Поменяли название для верхнего блока
+    ceremonyLocation: "Дворец бракосочетания №1",
     address: {
-      full: "ЗАГС: Малый Харитоньевский пер., 10, стр. 1 | Ресторан: Цветной бул., 2, Москва",
+      full: "Малый Харитоньевский пер., 10, стр. 1",
       street: "",
       district: "",
       city: "Москва",
       postalCode: "",
       country: "Россия"
     },
-    // Ссылки на Яндекс.Карты для кнопок "Как добраться"
-    googleMapsUrl: "https://yandex.ru/maps/?text=Малый%20Харитоньевский%20пер.,%2010,%20стр.%201,%20Москва", // Ссылка для ЗАГСа
-    receptionMapUrl: "https://yandex.ru/maps/?text=Цветной%20бул.,%202,%20Москва", // Ссылка для ресторана (Ava Bistro)
-    
+    googleMapsUrl: "https://yandex.ru/maps/?text=Малый%20Харитоньевский%20пер.,%2010,%20стр.%201,%20Москва",
     coordinates: {
       lat: 0,
       lng: 0
     },
-    shareUrl: "",
     parking: "", 
     accommodation: [] 
   },
@@ -144,7 +133,7 @@ const settings = {
 
   // Venue Gallery Images (Фото мест - можно оставить заглушки или заменить)
   venueGallery: {
-    heroImage: "/botanical-house-bkk/wide_bh.png", // <--- Можно заменить на фото ЗАГСа или общее
+    heroImage: "/Ресторан/wide.png", // <--- Можно заменить на фото ЗАГСа или общее
     images: [
       {
         url: "https://avatars.mds.yandex.net/get-altay/9830591/2a00000190726cfc1aaa27448c5ef18314f5/XXXL", // <--- Замените на фото ЗАГСа
@@ -183,11 +172,11 @@ const settings = {
     emailNotification: "" // Почта для уведомлений (можно оставить пустой)
   },
 
-  // Registry Information (Подарки - отключаем, так как не просили)
+  // Gifts (Подарки)
   registry: {
-    enabled: false,
-    message: "",
-    links: []
+    enabled: true,
+    message: "Этот момент мы хотим прожить не спеша, в кругу тех, кто нам по-настоящему дорог. Спасибо, что станете частью нашей истории. А ещё мы мечтаем наполнить наш праздник не букетами, а счастливыми моментами вместе с вами. Поэтому, пожалуйста, не приносите цветы — ваша улыбка станет лучшим украшением дня.",
+    links: [] // Ссылки не нужны
   },
 
   // Contact Information (Контакты - можно удалить или оставить пустым)

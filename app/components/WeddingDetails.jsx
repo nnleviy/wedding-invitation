@@ -15,14 +15,13 @@ export default function WeddingDetails() {
   const [calendarUrl, setCalendarUrl] = useState('#');
   const [mounted, setMounted] = useState(false);
   
-  // Generate Google Calendar URL on client side only
+  // Generate Google Calendar URL
   React.useEffect(() => {
     setMounted(true);
-    // Используем время начала регистрации и окончания банкета
+    // Время окончания ставим +2 часа от начала, так как банкета нет
     const startDate = new Date(`${wedding.date}T${wedding.ceremony.time}:00`);
-    const endDate = new Date(`${wedding.date}T${wedding.reception.endTime}:00`);
+    const endDate = new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
     
-    // Format dates for Google Calendar (YYYYMMDDTHHmmss)
     const formatDate = (date) => {
       return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     };
@@ -30,9 +29,9 @@ export default function WeddingDetails() {
     const eventDetails = {
       text: `Свадьба ${settings.couple.bride.name} и ${settings.couple.groom.name}`,
       dates: `${formatDate(startDate)}/${formatDate(endDate)}`,
-      details: `Приглашаем вас на нашу свадьбу!\n\nРегистрация: ${wedding.ceremony.displayTime}\nБанкет: ${wedding.reception.displayTime}\n\nСайт: ${window.location.origin}`,
-      location: `${venue.ceremonyLocation}, ${venue.address.city}`, // Упрощенный адрес для календаря
-      ctz: 'Europe/Moscow' // Часовой пояс Москвы
+      details: `Приглашаем вас на нашу свадьбу!\n\nЦеремония: ${wedding.ceremony.displayTime}\n\nСайт: ${window.location.origin}`,
+      location: `${venue.ceremonyLocation}, ${venue.address.city}`,
+      ctz: 'Europe/Moscow'
     };
     
     const baseUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE';
@@ -47,7 +46,6 @@ export default function WeddingDetails() {
     setCalendarUrl(`${baseUrl}&${params.toString()}`);
   }, []);
   
-  // Lightbox functions
   const openLightbox = (index) => {
     setCurrentIndex(index);
     setIsLightboxOpen(true);
@@ -61,29 +59,17 @@ export default function WeddingDetails() {
     setCurrentIndex(index);
   };
   
-  // Timeline data (Только Регистрация и Банкет)
+  // Timeline - ТОЛЬКО ЦЕРЕМОНИЯ
   const timeline = [
     {
       time: wedding.ceremony.displayTime,
       title: "Торжественная регистрация",
-      description: "Дворец бракосочетания №1",
+      description: venue.ceremonyLocation,
       icon: Heart
-    },
-    {
-      time: wedding.reception.displayTime,
-      title: "Праздничный банкет",
-      description: "Ресторан (встреча гостей)",
-      icon: Utensils
-    },
-    {
-      time: wedding.reception.endTime,
-      title: "Окончание вечера",
-      description: "До встречи!",
-      icon: Sparkles
     }
   ];
 
-  // Detail tabs (Упрощенные под ваш формат)
+  // Tabs - ТОЛЬКО ЦЕРЕМОНИЯ И ДЕТАЛИ
   const detailTabs = [
     {
       title: "Регистрация",
@@ -95,23 +81,7 @@ export default function WeddingDetails() {
         duration: "Торжественная часть",
         notes: [
           "Просим прибыть за 15 минут до начала",
-          "Пожалуйста, не опаздывайте",
-          "После церемонии вы можете проследовать к ресторану"
-        ]
-      }
-    },
-    {
-      title: "Банкет",
-      icon: Music,
-      content: {
-        title: "Праздничный ужин",
-        time: wedding.reception.displayTime,
-        location: venue.receptionLocation,
-        duration: `До ${wedding.reception.displayEndTime}`,
-        notes: [
-          "Сбор гостей в ресторане",
-          "Вкусная еда и приятная компания",
-          "Танцы и веселье"
+          "Пожалуйста, не опаздывайте"
         ]
       }
     },
@@ -125,8 +95,8 @@ export default function WeddingDetails() {
         duration: "Локация",
         notes: [
           `ЗАГС: ${venue.ceremonyLocation}`,
-          `Ресторан: ${venue.receptionLocation}`,
-          "Дресс-кода нет, приходите в том, в чем вам комфортно"
+          "Дресс-кода нет, приходите в том, в чем вам комфортно",
+          "Пожалуйста, не дарите цветы"
         ]
       }
     }
@@ -135,7 +105,7 @@ export default function WeddingDetails() {
   return (
     <>
       <section id="wedding-details" className="min-h-screen py-20 bg-[#0a0a0a] relative overflow-hidden">
-        {/* Elegant Gradient Background - Same as Hero */}
+        {/* ... (Фон оставляем без изменений) ... */}
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#1a1a1a] to-[#0f0f0f]"/>
           <div className="absolute inset-0 bg-gradient-to-tr from-[#d4af3715] via-transparent to-[#ff6b6b10]"/>
@@ -143,32 +113,6 @@ export default function WeddingDetails() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(212,175,55,0.08)_0%,_transparent_40%)]"/>
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(135,168,120,0.06)_0%,_transparent_40%)]"/>
         </div>
-
-        {/* Floating Particles - reduced based on performance */}
-        {mounted && performance.particleCount > 0 && (
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            {[...Array(Math.min(performance.particleCount, 15))].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-1 h-1 bg-[#d4af37]/20 rounded-full will-change-transform"
-                style={{
-                  left: `${(i * 19) % 100}%`,
-                  top: `${(i * 13) % 100}%`
-                }}
-                animate={{ 
-                  y: [-20, -120],
-                  opacity: [0, 1, 0]
-                }}
-                transition={{
-                  duration: 12 + (i % 3) * 4,
-                  repeat: Infinity,
-                  delay: i * 0.7,
-                  ease: "linear"
-                }}
-              />
-            ))}
-          </div>
-        )}
 
         <div className="max-w-7xl w-full mx-auto px-6 relative z-10">
           {/* Header */}
@@ -189,7 +133,7 @@ export default function WeddingDetails() {
             
             <h2 className="font-playfair text-[clamp(3.5rem,9vw,6rem)] font-thin tracking-[0.02em] mb-6">
               <span className="bg-gradient-to-r from-[#faf8f3] via-[#d4af37] to-[#faf8f3] bg-clip-text text-transparent">
-                ДЕТАЛИ ТОРЖЕСТВА
+                ДЕТАЛИ ЦЕРЕМОНИИ
               </span>
             </h2>
             <p className="text-lg font-light tracking-[0.2em] uppercase text-[#faf8f3]/40">
@@ -197,7 +141,7 @@ export default function WeddingDetails() {
             </p>
           </motion.div>
 
-          {/* Main Venue Card with Hero Image */}
+          {/* Main Venue Card */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -205,7 +149,6 @@ export default function WeddingDetails() {
             viewport={{ once: true }}
             className="mb-20"
           >
-            {/* Hero Banner with Wide Image */}
             <div className="relative h-[500px] rounded-3xl overflow-hidden mb-8">
               <Image
                 src={venueGallery.heroImage}
@@ -248,7 +191,6 @@ export default function WeddingDetails() {
               </motion.div>
             </div>
 
-            {/* Venue Info Card */}
             <div className="relative bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-3xl overflow-hidden border border-white/10">
               <div className="absolute inset-0 bg-gradient-to-br from-[#d4af37]/5 to-transparent opacity-50" />
               
@@ -268,7 +210,6 @@ export default function WeddingDetails() {
                     </motion.div>
                     
                     <div className="space-y-3 text-[#faf8f3]/70">
-                      {/* Выводим объединенный адрес из настроек */}
                       <p className="text-lg leading-relaxed">{venue.address.full}</p>
                     </div>
 
@@ -306,7 +247,6 @@ export default function WeddingDetails() {
                       transition={{ duration: 0.5 }}
                     >
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/60 to-transparent z-10" />
-                      {/* Используем первое фото из галереи мест или заглушку */}
                       <img 
                         src={venueGallery.images[0]?.url || "/botanical-house-bkk/1.jpg"}
                         alt={venue.name}
@@ -327,59 +267,6 @@ export default function WeddingDetails() {
             </div>
           </motion.div>
 
-          {/* Venue Gallery Section */}
-          {venueGallery.images && venueGallery.images.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="mb-20"
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true }}
-                className="text-center mb-12"
-              >
-                <h3 className="font-playfair text-4xl font-thin text-[#faf8f3] mb-4">
-                  Фотографии мест
-                </h3>
-                <p className="text-lg text-[#faf8f3]/60">
-                  Нажмите на фото, чтобы увеличить
-                </p>
-              </motion.div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {venueGallery.images.map((image, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    whileHover={{ scale: 1.05 }}
-                    className="relative aspect-square cursor-pointer group overflow-hidden rounded-2xl"
-                    onClick={() => openLightbox(index)}
-                  >
-                    <Image
-                      src={image.url}
-                      alt={image.alt}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="absolute bottom-0 left-0 right-0 p-6">
-                        <p className="text-white font-medium text-lg">{image.caption}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
           {/* Detail Tabs */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -388,7 +275,6 @@ export default function WeddingDetails() {
             viewport={{ once: true }}
             className="mb-20"
           >
-            {/* Tab Navigation */}
             <div className="flex flex-wrap justify-center gap-4 mb-12">
               {detailTabs.map((tab, index) => {
                 const Icon = tab.icon;
@@ -412,7 +298,6 @@ export default function WeddingDetails() {
               })}
             </div>
 
-            {/* Tab Content */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -473,47 +358,38 @@ export default function WeddingDetails() {
               План дня
             </h3>
             
-            <div className="relative">
+            <div className="relative flex justify-center">
               {/* Timeline Line - hidden on mobile */}
               <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 w-[0.5px] h-full bg-gradient-to-b from-transparent via-[#d4af37]/30 to-transparent" />
               
               {/* Timeline Items */}
-              <div className="space-y-12">
+              <div className="space-y-12 w-full max-w-2xl">
                 {timeline.map((item, index) => {
                   const Icon = item.icon;
-                  const isEven = index % 2 === 0;
                   
                   return (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, x: isEven ? -50 : 50 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: index * 0.1 }}
                       viewport={{ once: true }}
-                      className={`flex items-center ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} flex-col lg:flex-row gap-8`}
+                      className="flex items-center gap-8 justify-center"
                     >
-                      {/* Content */}
-                      <div className={`flex-1 ${isEven ? 'lg:text-right' : 'lg:text-left'} text-center`}>
-                        <motion.div 
-                          className="inline-block"
-                          whileHover={{ scale: 1.05 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          <p className="text-[#d4af37] text-sm tracking-wider uppercase mb-2">
-                            {item.time}
-                          </p>
-                          <h4 className="font-playfair text-2xl text-[#faf8f3] mb-2">
-                            {item.title}
-                          </h4>
-                          <p className="text-[#faf8f3]/50 text-sm">
-                            {item.description}
-                          </p>
-                        </motion.div>
+                      <div className="flex-1 text-right">
+                        <p className="text-[#d4af37] text-sm tracking-wider uppercase mb-2">
+                          {item.time}
+                        </p>
+                        <h4 className="font-playfair text-2xl text-[#faf8f3] mb-2">
+                          {item.title}
+                        </h4>
+                        <p className="text-[#faf8f3]/50 text-sm">
+                          {item.description}
+                        </p>
                       </div>
                       
-                      {/* Icon Node */}
                       <motion.div 
-                        className="relative z-10"
+                        className="relative z-10 shrink-0"
                         whileHover={{ scale: 1.2, rotate: 360 }}
                         transition={{ duration: 0.5 }}
                       >
@@ -522,7 +398,6 @@ export default function WeddingDetails() {
                         </div>
                       </motion.div>
                       
-                      {/* Spacer for opposite side */}
                       <div className="flex-1 hidden lg:block" />
                     </motion.div>
                   );

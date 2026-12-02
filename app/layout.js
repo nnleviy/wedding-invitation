@@ -157,7 +157,7 @@ export default function RootLayout({ children }) {
               name: `${settings.couple.bride.name} & ${settings.couple.groom.name} Wedding`,
               description: `Wedding celebration of ${settings.couple.bride.name} and ${settings.couple.groom.name}`,
               startDate: `${settings.wedding.date}T${settings.wedding.ceremony.time}:00`,
-              endDate: `${settings.wedding.date}T${settings.wedding.reception.endTime}:00`,
+              endDate: `${settings.wedding.date}T17:10:00`,
               eventStatus: 'https://schema.org/EventScheduled',
               location: {
                 '@type': 'Place',
