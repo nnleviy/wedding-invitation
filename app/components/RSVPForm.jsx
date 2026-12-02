@@ -2,19 +2,20 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Check, Mail } from 'lucide-react';
+import { Send, Check } from 'lucide-react'; // Убрал Mail, если он не используется
 
 export default function RSVPForm() {
     const [formData, setFormData] = useState({
         firstName: '',
         lastName: '',
         email: '',
-        phone: '',
+        phone: '', // В форме этого поля нет, но оно есть в состоянии. Оставим на будущее.
         guests: '',
         message: ''
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
+    const [error, setError] = useState(''); // Добавили состояние для ошибки
 
     const handleInputChange = (field, value) => {
         setFormData(prev => ({ ...prev, [field]: value }));
@@ -23,10 +24,29 @@ export default function RSVPForm() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
+        setError('');
 
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        setSubmitted(true);
-        setIsSubmitting(false);
+        try {
+            const response = await fetch('/api/send-form', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+                setSubmitted(true);
+            } else {
+                const data = await response.json();
+                setError(data.error || 'Произошла ошибка при отправке. Попробуйте позже.');
+            }
+        } catch (err) {
+            console.error(err);
+            setError('Ошибка сети. Проверьте интернет-соединение.');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     if (submitted) {
@@ -178,11 +198,18 @@ export default function RSVPForm() {
                         </label>
                     </div>
 
+                    {/* Сообщение об ошибке */}
+                    {error && (
+                        <div className="text-red-500 text-center text-sm">
+                            {error}
+                        </div>
+                    )}
+
                     {/* Submit Button */}
                     <motion.button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full py-5 border-2 border-[#ff6b6b] bg-transparent text-[#ff6b6b] font-semibold tracking-[2px] uppercase relative overflow-hidden group transition-all duration-300 hover:text-[#faf8f3]"
+                        className="w-full py-5 border-2 border-[#ff6b6b] bg-transparent text-[#ff6b6b] font-semibold tracking-[2px] uppercase relative overflow-hidden group transition-all duration-300 hover:text-[#faf8f3] disabled:opacity-50 disabled:cursor-not-allowed"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                     >
